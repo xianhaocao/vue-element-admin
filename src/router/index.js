@@ -373,6 +373,19 @@ export const asyncRoutes = [
   },
 
   {
+    path: '/crud-builder',
+    component: Layout,
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/crud-builder/index'),
+        name: 'CrudBuilder',
+        meta: { title: 'CRUD Builder', icon: 'el-icon-s-tools' }
+      }
+    ]
+  },
+
+  {
     path: 'external-link',
     component: Layout,
     children: [
