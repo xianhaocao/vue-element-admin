@@ -18,6 +18,12 @@ import './icons' // icon
 import './permission' // permission control
 import './utils/error-log' // error log
 
+// 引入前端埋点工具
+import './utils/track'
+// 引入点击埋点指令
+import trackClick from './directive/track-click'
+Vue.directive('track-click', trackClick)
+
 import * as filters from './filters' // global filters
 
 /**
@@ -44,6 +50,9 @@ Object.keys(filters).forEach(key => {
 })
 
 Vue.config.productionTip = false
+
+// 将router挂载到window对象，以便埋点工具使用
+window.$router = router
 
 new Vue({
   el: '#app',

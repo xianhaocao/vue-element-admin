@@ -179,7 +179,19 @@ export const asyncRoutes = [
         path: 'index',
         component: () => import('@/views/icons/index'),
         name: 'Icons',
-        meta: { title: 'Icons', icon: 'icon', noCache: true }
+        meta: { title: 'Icons', icon: 'icon', noCache: true, roles: ['admin', 'editor', 'viewer'] }
+      }
+    ]
+  },
+  {
+    path: '/analytics',
+    component: Layout,
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/analytics/index'),
+        name: 'Analytics',
+        meta: { title: '数据分析', icon: 'el-icon-data-line', roles: ['admin'] }
       }
     ]
   },
