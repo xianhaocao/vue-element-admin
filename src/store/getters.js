@@ -10,6 +10,10 @@ const getters = {
   introduction: state => state.user.introduction,
   roles: state => state.user.roles,
   permission_routes: state => state.permission.routes,
-  errorLogs: state => state.errorLog.logs
+  errorLogs: state => state.errorLog.logs,
+  menuTree: state => state.menu.menuTree,
+  rolePermissions: state => state.menu.rolePermissions,
+  cachedRoutes: state => state.menu.cachedRoutes,
+  menuConfigCache: state => state.menu.menuConfigCache
 }
 export default getters

@@ -159,17 +159,7 @@ export const asyncRoutes = [
           // if do not set roles, means: this page does not require permission
         }
       },
-      {
-        path: 'role',
-        component: () => import('@/views/permission/role'),
-        name: 'RolePermission',
-        meta: {
-          title: 'Role Permission',
-          roles: ['admin']
-        }
-      }
-    ]
-  },
+      {        path: 'role',        component: () => import('@/views/permission/role'),        name: 'RolePermission',        meta: {          title: 'Role Permission',          roles: ['admin']        }      },      {        path: 'menu',        component: () => import('@/views/permission/menu'),        name: 'MenuManagement',        meta: {          title: 'Menu Management',          roles: ['admin']        }      },      {        path: 'menuConfig',        component: () => import('@/views/permission/menuConfig'),        name: 'MenuConfig',        meta: {          title: 'Menu Config',          roles: ['admin']        }      }    ]  },
 
   {
     path: '/icon',
