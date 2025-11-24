@@ -5,6 +5,7 @@ const user = require('./user')
 const role = require('./role')
 const article = require('./article')
 const search = require('./remote-search')
+const menu = require('./menu')
 
 const mocks = [
   ...user,

@@ -1,4 +1,4 @@
-import { asyncRoutes, constantRoutes } from '@/router'
+import { constantRoutes } from '@/router'
 
 /**
  * Use meta.role to determine if the current user has permission
@@ -47,14 +47,38 @@ const mutations = {
 }
 
 const actions = {
-  generateRoutes({ commit }, roles) {
-    return new Promise(resolve => {
+  generateRoutes({ commit, dispatch }, { roles, roleId }) {
+    return new Promise(async resolve => {
       let accessedRoutes
-      if (roles.includes('admin')) {
-        accessedRoutes = asyncRoutes || []
-      } else {
-        accessedRoutes = filterAsyncRoutes(asyncRoutes, roles)
+      
+      try {
+        // 从后端获取动态菜单
+        const menuPermission = await dispatch('menu/getRoleMenuPermission', roleId, { root: true })
+        
+        // 根据权限生成路由
+        accessedRoutes = await dispatch('menu/generateRoutesByPermission', { 
+          roleId, 
+          roles, 
+          menuPermissionIds: menuPermission.menuIds 
+        }, { root: true })
+        
+        // 缓存路由
+        await dispatch('menu/cacheRoleRoutes', { roleId, routes: accessedRoutes }, { root: true })
+      } catch (error) {
+        // 如果获取动态菜单失败，使用本地静态路由
+        console.error('Failed to get dynamic menu, using static routes instead:', error)
+        import('@/router').then(({ asyncRoutes }) => {
+          if (roles.includes('admin')) {
+            accessedRoutes = asyncRoutes || []
+          } else {
+            accessedRoutes = filterAsyncRoutes(asyncRoutes, roles)
+          }
+          commit('SET_ROUTES', accessedRoutes)
+          resolve(accessedRoutes)
+        })
+        return
       }
+      
       commit('SET_ROUTES', accessedRoutes)
       resolve(accessedRoutes)
     })
